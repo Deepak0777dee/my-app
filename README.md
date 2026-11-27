@@ -125,6 +125,12 @@ my-app/
 
 ---
 
+## GitHub Pages deployment
+
+In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. Pushing to `main` runs the Pages workflow. You can also run it manually from **Actions → Deploy Afterhours to GitHub Pages**.
+
+The workflow builds the app with the Pages URL's base path and publishes `dist/`. Open the deployment URL from the workflow summary. A shared track link keeps the site path and adds a query parameter such as `?track=6`.
+
 ## 📄 License
 
 MIT
