@@ -1,86 +1,86 @@
 [
   {
     "id": "1",
+    "title": "Havana",
+    "artist": "Annie Lennox",
+    "genre": "Pop",
+    "duration": 217
+  },
+  {
+    "id": "2",
+    "title": "Love Story",
+    "artist": "John Lennon",
+    "genre": "Rock",
+    "duration": 235
+  },
+  {
+    "id": "3",
+    "title": "Morning Energy Boost",
+    "artist": "Ruby Riversong",
+    "genre": "Electronic",
+    "duration": 198
+  },
+  {
+    "id": "4",
+    "title": "Acoustic Escape",
+    "artist": "Finn Oceanwood",
+    "genre": "Acoustic",
+    "duration": 264
+  },
+  {
+    "id": "5",
+    "title": "Free Mind",
+    "artist": "Tems",
+    "genre": "R&B",
+    "duration": 211
+  },
+  {
+    "id": "6",
     "title": "Neon Skyline",
     "artist": "Luna Harbor",
     "genre": "Electronic",
     "duration": 224
   },
   {
-    "id": "2",
+    "id": "7",
     "title": "Soft Focus",
     "artist": "Mira Vale",
     "genre": "Ambient",
     "duration": 198
   },
   {
-    "id": "3",
+    "id": "8",
     "title": "Velvet Hours",
     "artist": "The Midnight Atlas",
     "genre": "Indie",
     "duration": 241
   },
   {
-    "id": "4",
+    "id": "9",
     "title": "Afterglow",
     "artist": "Nova District",
     "genre": "Electronic",
     "duration": 216
   },
   {
-    "id": "5",
+    "id": "10",
     "title": "Golden Static",
     "artist": "Hazel North",
     "genre": "Indie",
     "duration": 187
   },
   {
-    "id": "6",
+    "id": "11",
     "title": "Blue in Motion",
     "artist": "Julian Coast",
     "genre": "Jazz",
     "duration": 264
   },
   {
-    "id": "7",
+    "id": "12",
     "title": "City in Reverse",
     "artist": "Arden Echo",
     "genre": "Electronic",
     "duration": 232
-  },
-  {
-    "id": "8",
-    "title": "Slow Satellite",
-    "artist": "Eden Parks",
-    "genre": "Soul",
-    "duration": 205
-  },
-  {
-    "id": "9",
-    "title": "Weightless Rooms",
-    "artist": "Field Notes",
-    "genre": "Ambient",
-    "duration": 289
-  },
-  {
-    "id": "10",
-    "title": "Sunday Smoke",
-    "artist": "The Paper Keys",
-    "genre": "Jazz",
-    "duration": 252
-  },
-  {
-    "id": "11",
-    "title": "Tangerine Moon",
-    "artist": "Mira Vale",
-    "genre": "Soul",
-    "duration": 211
-  },
-  {
-    "id": "12",
-    "title": "Last Light",
-    "artist": "Hazel North",
-    "genre": "Indie",
-    "duration": 196
   }
 ]

@@ -9,9 +9,9 @@ export function Modal({ title, close, children }: { title: string; close: () => 
 
   return (
     <dialog ref={dialog} className="modal" aria-labelledby="modal-title" onCancel={event => { event.preventDefault(); close() }}>
-      <div className="flex items-center justify-between gap-3">
+      <div className="modal-header">
         <h2 id="modal-title">{title}</h2>
-        <Button className="icon-button" onClick={close} aria-label="Close dialog"><X size={19} /></Button>
+        <Button className="icon-button modal-close" onClick={close} aria-label="Close dialog"><X size={19} /></Button>
       </div>
       {children}
     </dialog>

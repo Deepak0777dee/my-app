@@ -1,38 +1,130 @@
-# Afterhours
+# Afterhours – Music Playlist Manager
 
-Afterhours is a responsive music playlist manager built with React, TypeScript, Vite, Tailwind CSS, and Axios.
+A premium-looking music playlist manager built with **React**, **Tailwind CSS**, and **TypeScript**. Browse your song library, create playlists, reorder tracks, and enjoy a polished "Now Playing" bar — in a dark, photo-led workspace.
 
-## Run locally
+---
 
-Use a Node.js version supported by the Vite version in `package.json`.
+## ✨ Features
 
-```sh
+| Feature | Details |
+| --- | --- |
+| **Song Library** | Lists 12 songs with title, artist, genre, and `mm:ss` duration. Search by title/artist and filter by genre. |
+| **Playlists** | Create, rename, and delete playlists (with confirmation dialog). Playlist names must be non-empty and unique. |
+| **Add / Remove Songs** | Add a song to a playlist from the library view — duplicates are blocked. Remove songs from inside a playlist. |
+| **Reorder Songs** | Move tracks up / down with arrow buttons inside a playlist. |
+| **Playlist Details** | Hero card shows song count and total duration, e.g. *"3 songs · 11 min"*. |
+| **Now Playing Bar** | Fixed bottom bar with simulated Play/Pause, Next, Previous, and timeline seeking. |
+| **Responsive** | Fully tested at **375 px** (mobile), **768 px** (tablet), and **1440 px** (desktop) with no horizontal scroll. |
+| **Search and Explore** | Search by title or artist, browse by genre, and open a dedicated Liked Songs view. |
+| **UI States** | Loading skeleton, empty playlist, and "no results" states are all handled. |
+
+---
+
+## 🏗️ Tech Stack
+
+- **React 19** (Vite + TypeScript)
+- **Tailwind CSS 4** — with custom CSS for animations and glassmorphism
+- **Axios** — fetches songs from `public/songs.json`
+- **localStorage** — playlists persist across browser refreshes
+- **Lucide React** — consistent icon set
+
+---
+
+## 🚀 How to Run
+
+```bash
+# 1. Clone
+git clone <repo-url>
+cd my-app
+
+# 2. Install
 npm ci
+
+# 3. Dev server
 npm run dev
+# Open the local URL printed by Vite
+
+# 4. Production build
+npm run build
+npm run preview
 ```
 
-Open the local URL printed by Vite. Run `npm run lint` and `npm run build` before submitting changes. To inspect the production build, run `npm run preview` after building. On Windows PowerShell, use `npm.cmd` if script execution blocks `npm.ps1`.
+---
 
-## Code map
+## 📁 Project Structure
 
-- `src/app/` and `src/pages/` wire up the single workspace.
-- `src/features/` contains library fetching and rows, playlist CRUD and ordering, and simulated playback.
-- `src/components/` and `src/layouts/` provide reusable controls, dialogs, states, and the shell.
-- `src/services/api/` configures Axios, and `public/songs.json` contains the fictional catalog.
-- `src/hooks/useLocalStorage.ts` persists playlist names and ordered song IDs.
+```
+my-app/
+├── public/
+│   └── songs.json              # Mock song data (12 tracks)
+├── src/
+│   ├── app/App.tsx             # Root component
+│   ├── pages/HomePage.tsx      # Main page — library, playlists, dialogs
+│   ├── layouts/MainLayout.tsx  # 3-column shell (sidebar / main / right)
+│   ├── components/
+│   │   ├── common/EmptyState.tsx
+│   │   └── ui/
+│   │       ├── Button/Button.tsx   # Reusable button
+│   │       ├── Input/Input.tsx     # Reusable input
+│   │       ├── Modal/Modal.tsx     # Dialog overlay
+│   │       └── Skeleton/Skeleton.tsx
+│   ├── features/
+│   │   ├── library/
+│   │   │   ├── SongRow.tsx         # Reusable track row
+│   │   │   └── useLibrary.ts       # Axios fetch + status
+│   │   ├── player/
+│   │   │   ├── PlayerBar.tsx       # Now Playing bar
+│   │   │   └── usePlayer.ts        # Playback state
+│   │   ├── playlist/
+│   │   │   ├── PlaylistCard.tsx    # Sidebar playlist item
+│   │   │   └── usePlaylists.ts     # CRUD + localStorage
+│   │   ├── discover/
+│   │   │   ├── FeaturedCards.tsx   # Hero featured banners
+│   │   │   └── ExploreGenres.tsx       # Genre browse cards
+│   │   └── sidebar/
+│   │       └── RightSidebar.tsx    # Now playing and actual listening history
+│   ├── hooks/useLocalStorage.ts    # Generic localStorage hook
+│   ├── services/api/axiosInstance.ts
+│   ├── styles/globals.css          # All custom styles
+│   ├── types/api.types.ts
+│   └── utils/formatDuration.ts
+└── package.json
+```
 
-## Assumptions
+---
 
-The first visit includes two sample playlists. Playlist names are trimmed and compared without regard to case. Data belongs to the current browser and origin. Playback uses a snapshot of the current list and wraps at either end. Playback and filters reset on refresh. Playback is simulated, with no audio or timeline. The app uses one workspace, so it has no login, router, or global state dependency.
+## 🧩 Reusable Components
 
-## Manual checks
+| Component | Purpose |
+| --- | --- |
+| `Button` | Polymorphic button with `primary`, `secondary`, `danger`, `icon-button` variants |
+| `Input` | Styled input field with focus ring |
+| `Modal` | Accessible dialog (native `<dialog>`) with backdrop blur |
+| `SongRow` | Track row with play trigger, art, like, reorder arrows, remove — used in both library and playlist views |
+| `PlaylistCard` | Sidebar playlist item with art and count |
+| `PlayerBar` | Fixed bottom player with controls and a simulated timeline |
+| `Skeleton` | Shimmer loading placeholder |
+| `EmptyState` | Centered message with icon and optional action |
+| `FeaturedCards` | Hero banner cards for the home view |
+| `ExploreGenres` | Genre cards that filter the catalog |
 
-Search for a title or artist, combine search with a genre, and clear the filters. Create and rename a playlist, try a duplicate name, add a track twice, reorder, remove, then refresh to verify persistence. Cancel and confirm deletion. Play a track and verify pause, previous, and next. Check the workspace at widths of 375, 768, and 1440 pixels.
+---
 
-## Improvements
+## Design and assumptions
 
-Add automated coverage for playlist operations and keyboard navigation. Add playlist import and export and an optional live queue that responds to playlist edits.
+- The desktop workspace uses a portrait-led home view, a playlist rail, and a now-playing panel. Smaller screens keep navigation, playlists, and playback controls accessible in fewer columns.
+- The catalog is a mock dataset loaded via Axios. Playback is silent and simulated with a timer that uses each track’s catalog duration.
+- Playlists and liked tracks persist in localStorage for the current browser and origin. Listening history is session-only and records tracks selected for playback.
+- The artwork is generated and bundled locally. Track share links open the selected track on Home.
 
-## Deployment
+## What I would improve
 
-On Vercel or Netlify, select Vite, use `npm run build`, and publish `dist/`. The catalog is served from the same origin, so no environment variables are required.
+- Add URL-based navigation and keyboard and integration tests.
+- Expand the catalog with licensed full tracks, unique covers, and metadata.
+- Add drag-and-drop reordering and playlist import/export.
+
+---
+
+## 📄 License
+
+MIT
