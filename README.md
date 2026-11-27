@@ -23,7 +23,7 @@ A premium-looking music playlist manager built with **React**, **Tailwind CSS**,
 ## 🏗️ Tech Stack
 
 - **React 19** (Vite + TypeScript)
-- **Tailwind CSS 4** — with custom CSS for animations and glassmorphism
+- **Tailwind CSS 4** for layout, styling, and responsive behavior. Components use Tailwind utility classes directly. The stylesheet only imports Tailwind.
 - **Axios** — fetches songs from `public/songs.json`
 - **localStorage** — playlists persist across browser refreshes
 - **Lucide React** — consistent icon set
@@ -85,7 +85,7 @@ my-app/
 │   │       └── RightSidebar.tsx    # Now playing and actual listening history
 │   ├── hooks/useLocalStorage.ts    # Generic localStorage hook
 │   ├── services/api/axiosInstance.ts
-│   ├── styles/globals.css          # All custom styles
+│   ├── styles/globals.css         # Tailwind import
 │   ├── types/api.types.ts
 │   └── utils/formatDuration.ts
 └── package.json

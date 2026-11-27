@@ -10,12 +10,12 @@ export function ShareTrack({ song, close }: { song: Song; close: () => void }) {
   url.searchParams.set('track', song.id)
 
   return <Modal title="Share track" close={close}>
-    <p className="modal-description">{song.title} · {song.artist}</p>
-    <label className="form-label" htmlFor="share-link">Track link</label>
+    <p className="mt-3 text-[.95rem] wrap-anywhere text-[#c0b9bb]">{song.title} · {song.artist}</p>
+    <label className="mt-[15px] mb-1.5 block text-sm/[1.5]" htmlFor="share-link">Track link</label>
     <Input id="share-link" value={url.href} readOnly autoFocus onFocus={event => event.currentTarget.select()} />
-    <p className="share-status" role="status">{status}</p>
-    <div className="modal-actions">
-      <Button className="primary-button" onClick={async () => {
+    <p className="mt-1.5 min-h-[1.2em] text-[.85rem] text-[#c0b9bb]" role="status">{status}</p>
+    <div className="mt-[18px] flex flex-wrap justify-end gap-2">
+      <Button variant="primary" onClick={async () => {
         try {
           await navigator.clipboard.writeText(url.href)
           setStatus('Link copied.')
